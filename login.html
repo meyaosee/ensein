@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Se connecter</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
+  <link rel="stylesheet" href="style.css"> <!-- ton CSS existant -->
+</head>
+<body class="bg-light">
+
+  <section class="hero" style="min-height:100vh; display:flex; align-items:center; justify-content:center;">
+    <div class="form-contact show" style="max-width:400px; width:100%;">
+      <h3 class="mb-4 text-center">Se connecter</h3>
+
+      <form action="Login.php" method="POST">
+        <div class="mb-3">
+          <label for="email" class="form-label"><i class="fa fa-envelope"></i> Email</label>
+          <input type="email" id="email" name="email" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label"><i class="fa fa-lock"></i> Mot de passe</label>
+          <input type="password" id="password" name="password" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 fw-bold">Se connecter</button>
+
+        <p class="mt-3 text-center text-muted">Pas encore de compte ? 
+          <a href="register.html" class="text-decoration-none" style="color:var(--primary);">Créer un compte</a>
+        </p>
+      </form>
+    </div>
+  </section>
+
+</body>
+</html>

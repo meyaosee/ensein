@@ -1,0 +1,223 @@
+/* 🌐 STYLE GLOBAL */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #f7fbff, #e0f0ff);
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin: 20px 0 5px;
+  color: #001f4d;
+}
+
+p {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+/* 🔹 Bouton retour accueil */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(90deg, #001f4d, #004080);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+.back-btn:hover {
+  background: linear-gradient(90deg, #004080, #001f4d);
+  transform: translateY(-2px);
+}
+
+/* 🧩 Containers globaux */
+.contact-container {
+  display: flex;
+  max-width: 950px;
+  margin: 60px auto 40px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.form,
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  max-width: 950px;
+  transition: transform 0.3s;
+  margin: 0 auto;
+}
+
+.contact-form:hover,
+.form:hover {
+  transform: translateY(-3px);
+}
+
+/* 🧾 Champs et icônes */
+.form-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+.form-group i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #007bff;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.contact-form input,
+.contact-form textarea {
+  padding: 10px 12px 10px 32px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 6px rgba(0, 123, 255, 0.2);
+  outline: none;
+}
+
+.contact-form textarea,
+.form-group textarea {
+  resize: vertical;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* 🧱 Fieldset & légende (inscription) */
+fieldset {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 15px;
+  grid-column: 1 / -1;
+}
+
+legend {
+  padding: 0 8px;
+  font-weight: 600;
+  color: #001f4d;
+  font-size: 0.85rem;
+}
+
+/* 🎨 Boutons */
+button,
+button.btn-primary,
+.contact-form button {
+  background: linear-gradient(90deg, #001f4d, #004080);
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  grid-column: 1 / -1;
+  justify-self: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+button:hover,
+button.btn-primary:hover,
+.contact-form button:hover {
+  background: linear-gradient(90deg, #004080, #001f4d);
+  transform: translateY(-2px);
+}
+
+/* 🏫 Bloc informations contact */
+.contact-info {
+  flex: 0 0 250px;
+  background: #001f4d;
+  color: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  font-size: 0.95rem;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.contact-info h2 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.contact-info i {
+  margin-right: 10px;
+  color: #00bfff;
+}
+
+.contact-info a {
+  color: #00bfff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.contact-info a:hover {
+  color: #66d9ff;
+}
+
+/* 📱 Responsive */
+@media (max-width: 1024px) {
+  .form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-info,
+  .form,
+  .contact-form {
+    width: 100%;
+  }
+
+  .form,
+  .contact-form {
+    grid-template-columns: 1fr;
+    padding: 15px;
+  }
+}

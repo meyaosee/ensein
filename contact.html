@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Lycée Jean Moulin</title>
+<link rel="stylesheet" href="from.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<h1>Contactez-nous</h1>
+<p>Envoyez-nous vos questions ou demandes d'informations.</p>
+
+<div class="contact-container" data-aos="fade-up">
+  <form action="contact.php" method="POST" class="contact-form">
+    <div class="form-group">
+      <i class="fa fa-user"></i>
+      <input type="text" name="nom" placeholder="Votre nom" required>
+    </div>
+    <div class="form-group">
+      <i class="fa fa-envelope"></i>
+      <input type="email" name="email" placeholder="Votre email" required>
+    </div>
+    <div class="form-group">
+      <i class="fa fa-phone"></i>
+      <input type="tel" name="telephone" placeholder="Téléphone">
+    </div>
+    <div class="form-group full-width">
+      <i class="fa fa-tag"></i>
+      <input type="text" name="sujet" placeholder="Sujet" required>
+    </div>
+    <div class="form-group full-width">
+      <i class="fa fa-comment-dots"></i>
+      <textarea name="message" rows="5" placeholder="Votre message" required></textarea>
+    </div>
+    <button type="submit">Envoyer le message</button>
+  </form>
+
+  <div class="contact-info">
+    <h2>Nos coordonnées</h2>
+    <p><i class="fa fa-envelope"></i> 
+      <a href="mailto:oseedoro@gmail.com" style="color: #00bfff; text-decoration: none;">
+        oseedoro@gmail.com
+      </a>
+    </p>
+    <p><i class="fa fa-phone"></i> 
+      <a href="tel:+21655550359" style="color: #00bfff; text-decoration: none;">
+        +21621447719
+      </a>
+    </p>
+    <p><i class="fa fa-whatsapp"></i> 
+      <a href="https://wa.me/+21621447719" target="_blank" style="color: #00bfff; text-decoration: none;">
+        WhatsApp
+      </a>
+    </p>
+    <p><i class="fa fa-map-marker-alt"></i> 12 Rue de l'Éducation, Tunis</p>
+    <p><i class="fa fa-clock"></i> Lun-Ven : 08h00 - 17h00</p>
+  </div>
+</div>
+<!-- 🔹 Bouton retour -->
+<a href="index.html" class="back-btn">
+  <i class="fa fa-arrow-left"></i> Retour à l'accueil
+</a>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration:1000, once:true });
+</script>
+</body>
+</html>

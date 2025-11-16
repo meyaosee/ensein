@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lycée Meya Omedev</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Version avancée : logo & couleurs personnalisables, galerie filtrable + carrousel, actualités dynamiques (JSON), exemples d'intégration Tailwind/React et formulaires (PHP / Firebase)">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+  <nav>
+    <div class="nav-inner container">
+      <div class="brand">
+        <div class="logo-wrap">
+          <!-- LOGO: Remplacez l'innerHTML ci-dessous par votre SVG ou <img src> -->
+          <div class="logo-svg" id="logoSvg">LM</div>
+        </div>
+        <div>
+          <div class="site-title">Osee</div>
+          <div class="site-sub">Excellence & Engagement</div>
+        </div>
+      </div>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#apropos">À propos</a>
+        <a href="#programmes">Programmes</a>
+        <a href="#vie">Vie scolaire</a>
+        <a href="#actualites">Actualités</a>
+        <a href="#galerie">Galerie</a>
+        <a class="btn-primary" href="register.html">S'inscrire</a>
+      </div>
+
+      <button class="hamburger" id="menuBtn" aria-label="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;color:var(--primary)"><path d="M3 7h18M3 12h18M3 17h18"></path></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <a href="#apropos">À propos</a>
+    <a href="#programmes">Programmes</a>
+    <a href="#vie">Vie scolaire</a>
+    <a href="#actualites">Actualités</a>
+    <a href="#galerie">Galerie</a>
+    <a class="btn-primary" href="register.html">S'inscrire</a>
+  </div>
+
+    <header class="hero">
+  <div class="hero-image" id="heroImage"></div>
+
+  <div class="inner">
+    <div data-aos="fade-right">
+      <div class="eyebrow">Bienvenue</div>
+      <h1>Formons les esprits curieux et responsables</h1>
+      <p>Un lycée moderne, dynamique, centré sur la réussite et l'ouverture internationale.</p>
+      <div class="actions">
+        <a class="btn-primary" href="#programmes">Nos Programmes</a>
+        <a class="btn-primary" href="#actualites">Actualités</a>
+      </div>
+    </div>
+
+    <div class="card" data-aos="fade-left">
+      <h4>Prochaines dates</h4>
+      <ul class="muted">
+        <li><strong>15 nov</strong> — Portes ouvertes</li>
+        <li><strong>01 déc</strong> — Inscriptions</li>
+        <li><strong>20 déc</strong> — Expo arts</li>
+      </ul> <br>
+      <a href="inscrip.html" class="btn-primary">S'inscrire</a>
+    </div>
+  </div>
+</header>
+
+    <!-- NOTRE ÉCOLE -->
+  <section id="notre-ecole" style="background:#fff;">
+    <div class="container" style="display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;">
+      
+      <!-- Texte -->
+      <div data-aos="fade-right">
+        <h2 style="font-size:2rem;margin-bottom:12px;color:var(--primary)">Notre École</h2>
+        <p style="color:var(--muted);margin-bottom:20px;line-height:1.6">
+          Le <strong>Lycée Mr Osee meya</strong> est un établissement d’excellence reconnu pour son exigence académique, 
+          son ouverture internationale et son accompagnement personnalisé. Nous croyons en une éducation 
+          qui forme à la fois l’esprit et le cœur, en préparant nos élèves aux défis du monde moderne.
+        </p>
+        <a href="apropos.html" class="btn-primary" style="display:inline-block;margin-top:10px;">En savoir plus</a>
+      </div>
+
+      <!-- Slider images -->
+      <div class="ecole-slider" data-aos="fade-left" style="position:relative;overflow:hidden;border-radius:14px;">
+        <div class="slides-ecole" style="display:flex;transition:transform 0.6s ease;">
+          <img src="enf.jpg" style="width:100%;border-radius:14px;object-fit:cover;">
+          <img src="ec4.jpg" style="width:100%;border-radius:14px;object-fit:cover;">
+          <img src="sport.jpg" style="width:100%;border-radius:14px;object-fit:cover;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOtRE DEVISÉ & POURQUOI NOUS CHOISIR -->
+  <section id="apropos">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <h2>Notre devise</h2>
+        <p>"Apprendre pour mieux agir" — Éducation, savoir-faire et engagement.</p>
+      </div>
+
+      <div class="grid" data-aos="fade-up" data-aos-delay="80">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1200&q=80" alt="enseignement">
+          <div class="body">
+            <h3>Exigence pédagogique</h3>
+            <p class="muted">Accompagnement individualisé et équipes enseignantes expérimentées.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="innovation">
+          <div class="body">
+            <h3>Innovation et numérique</h3>
+            <p class="muted">Laboratoires modernes, ENT et ressources numériques.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80" alt="vie">
+          <div class="body">
+            <h3>Ouverture culturelle</h3>
+            <p class="muted">Projets d'échanges, activités artistiques et sportives.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="groupe" style="background:#f7fbff;">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <h2>Nos Groupes & Clubs</h2>
+      <p>Découvrez les clubs, équipes et associations qui rythment la vie de notre lycée.</p>
+    </div>
+
+    <!-- Groupes & Clubs -->
+    <div class="grid" data-aos="fade-up" data-aos-delay="80">
+      <!-- Card 1 -->
+      <div class="card" data-aos="fade-up">
+        <img src="robotique.jpg" alt="Club Robotique">
+        <div class="body">
+          <h3>Club Robotique</h3>
+          <p class="muted">Nos élèves conçoivent et programment des robots, participent à des compétitions et stimulent l’innovation.</p>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="card" data-aos="fade-up" data-aos-delay="80">
+        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80" alt="Club Théâtre">
+        <div class="body">
+          <h3>Club Théâtre</h3>
+          <p class="muted">Mise en scène, expression orale et créativité : nos élèves préparent des spectacles tout au long de l'année.</p>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="card" data-aos="fade-up" data-aos-delay="160">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Équipe Sportive">
+        <div class="body">
+          <h3>Équipe Sportive</h3>
+          <p class="muted">Compétitions inter-lycées, entraînements et esprit d’équipe pour tous les niveaux sportifs.</p>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="card" data-aos="fade-up" data-aos-delay="200">
+        <img src="art&cul.jpg" alt="Club Arts & Culture">
+        <div class="body">
+          <h3>Club Arts & Culture</h3>
+          <p class="muted">Peinture, musique, danse et expositions pour éveiller la sensibilité artistique des élèves.</p>
+        </div>
+      </div>
+      <!-- Card 5 -->
+      <div class="card" data-aos="fade-up" data-aos-delay="240">
+        <img src="projet a.jpg" alt="Club Sciences">
+        <div class="body">
+          <h3>Club Sciences</h3>
+          <p class="muted">Expériences, ateliers et projets scientifiques pour développer la curiosité et l’esprit critique.</p>
+        </div>
+      </div>
+       <div class="card" data-aos="fade-up" data-aos-delay="240">
+        <img src="science.jpg" alt="Club Sciences">
+        <div class="body">
+          <h3>technologie</h3>
+          <p class="muted">Expériences, ateliers et projets scientifiques pour développer la curiosité et l’esprit critique.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Direction, Valeurs, Partenariats -->
+    <div class="grid" style="margin-top:40px;" data-aos="fade-up" data-aos-delay="120">
+      <!-- Direction -->
+      <div class="card" data-aos="fade-up">
+        <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=1200&q=80" alt="Direction Lycée">
+        <div class="body">
+          <h3>Direction</h3>
+          <p class="muted">Une équipe de direction expérimentée, dédiée à la réussite de chaque élève et à la gestion efficace du lycée.</p>
+        </div>
+      </div>
+      <!-- Valeurs -->
+      <div class="card" data-aos="fade-up" data-aos-delay="80">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80" alt="Valeurs Lycée">
+        <div class="body">
+          <h3>Valeurs</h3>
+          <p class="muted">Excellence, respect, solidarité et innovation guident toutes nos actions pédagogiques et extra-scolaires.</p>
+        </div>
+      </div>
+      <!-- Partenariats -->
+      <div class="card" data-aos="fade-up" data-aos-delay="160">
+        <img src="pate.jpg" alt="Partenariats Lycée">
+        <div class="body">
+          <h3>Partenariats</h3>
+          <p class="muted">Collaboration avec entreprises, universités et associations pour enrichir l'expérience des élèves.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- SECTION ENSEIGNANTS / MATIÈRES / RÉUSSITES -->
+<section id="enseignement" style="background:#ffffff;">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <h2>Notre Équipe & Réussites</h2>
+      <p>Découvrez les enseignants, nos programmes et les succès de nos élèves.</p>
+    </div>
+
+    <div class="grid" data-aos="fade-up" data-aos-delay="80">
+      <!-- Enseignants -->
+      <div class="card" data-aos="fade-up">
+        <img src="enseignants.jpg" alt="Enseignants">
+        <div class="body">
+          <h3>Enseignants</h3>
+          <p class="muted">Une équipe passionnée et expérimentée, dédiée à l'accompagnement et à la réussite de chaque élève.</p>
+          <div style="font-size:28px;font-weight:800;color:var(--primary)" class="counter" data-target="45">0</div>
+          <p class="muted">enseignants</p>
+        </div>
+      </div>
+
+      <!-- Enseignement / Matières -->
+      <div class="card" data-aos="fade-up" data-aos-delay="80">
+        <img src="enseignement.jpg" alt="Enseignement">
+        <div class="body">
+          <h3>Enseignement</h3>
+          <p class="muted">Des programmes variés et innovants, couvrant sciences, lettres, technologie et arts pour tous les niveaux.</p>
+          <div style="font-size:28px;font-weight:800;color:var(--primary)" class="counter" data-target="12">0</div>
+          <p class="muted">matières</p>
+        </div>
+      </div>
+
+      <!-- Réussites / Élèves -->
+      <div class="card" data-aos="fade-up" data-aos-delay="160">
+        <img src="reussite.jpg" alt="Réussites">
+        <div class="body">
+          <h3>Réussites</h3>
+          <p class="muted">Nos élèves excellent dans les examens, les concours et les projets, et s'ouvrent aux meilleures opportunités.</p>
+          <div style="font-size:28px;font-weight:800;color:var(--primary)" class="counter" data-target="320">0</div>
+          <p class="muted">élèves diplômés</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SECTION CANDIDATS -->
+<section id="candidats" style="background:#f1f7fb;">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <h2>Pour les candidats</h2>
+      <p>Tout ce qu’il faut savoir pour rejoindre notre lycée et réussir votre parcours.</p>
+    </div>
+
+    <div class="grid" data-aos="fade-up" data-aos-delay="80">
+      <!-- Opportunités -->
+      <div class="card hover-card" data-aos="fade-up">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80" alt="Opportunités">
+        <div class="body">
+          <h3><span class="icon">🎯</span>Opportunités</h3>
+          <p class="muted">Découvrez les parcours possibles, les filières et les activités pour développer vos talents.</p>
+        </div>
+      </div>
+
+      <!-- Stage & Formation -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="80">
+        <img src="stage ech.jpg" alt="Stage et Formation">
+        <div class="body">
+          <h3><span class="icon">🏫</span>Stage & Formation</h3>
+          <p class="muted">Stages, ateliers pratiques et formations spécialisées pour compléter votre apprentissage et préparer votre avenir.</p>
+        </div>
+      </div>
+
+      <!-- Processus de Candidature -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="160">
+        <img src="candit.jpg" alt="Processus de candidature">
+        <div class="body">
+          <h3><span class="icon">📝</span>Processus de candidature</h3>
+          <p class="muted">Étapes claires pour postuler : inscription, documents requis, entretien et validation de votre parcours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SECTION PRESSE -->
+<section id="presse" style="background:#ffffff;">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <h2>Presse & Médias</h2>
+      <p>Restez informé sur les actualités de notre lycée grâce aux communiqués, articles et ressources disponibles.</p>
+    </div>
+
+    <div class="grid" data-aos="fade-up" data-aos-delay="80">
+      <!-- Communiqués -->
+      <div class="card hover-card" data-aos="fade-up">
+        <img src="comm.jpg" alt="Communiqués">
+        <div class="body">
+          <h3><span class="icon">📢</span>Communiqués</h3>
+          <p class="muted">Tous les communiqués officiels du lycée, annonces importantes et informations pour les élèves et parents.</p>
+        </div>
+      </div>
+
+      <!-- Articles -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="80">
+        <img src="article.jpg" alt="Articles">
+        <div class="body">
+          <h3><span class="icon">📰</span>Articles</h3>
+          <p class="muted">Retrouvez des articles sur nos événements, projets pédagogiques et initiatives de nos élèves.</p>
+        </div>
+      </div>
+
+      <!-- Ressources -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="160">
+        <img src="ressource.jpg" alt="Ressources">
+        <div class="body">
+          <h3><span class="icon">📚</span>Ressources</h3>
+          <p class="muted">Documents utiles, guides et supports pédagogiques pour accompagner les élèves et parents.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SECTION ÉLÈVES -->
+<section id="eleves" style="background:#f1f7fb;">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <h2>Services & Vie des Élèves</h2>
+      <p>Découvrez les services et accompagnements proposés pour faciliter le quotidien de nos élèves.</p>
+    </div>
+
+    <div class="grid" data-aos="fade-up" data-aos-delay="80">
+      <!-- Accueil -->
+      <div class="card hover-card" data-aos="fade-up">
+        <img src="accueil.jpg" alt="Accueil Élèves">
+        <div class="body">
+          <h3><span class="icon">🏫</span>Accueil & Orientation</h3>
+          <p class="muted">Accueil chaleureux des nouveaux élèves, visite guidée de l’établissement et suivi personnalisé pour bien démarrer l’année.</p>
+        </div>
+      </div>
+
+      <!-- Hébergement -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="80">
+        <img src="heb.jpg" alt="Hébergement">
+        <div class="body">
+          <h3><span class="icon">🛏️</span>Hébergement</h3>
+          <p class="muted">Internat moderne avec chambres confortables, encadrement et espaces communs pour les études et la détente.</p>
+        </div>
+      </div>
+
+      <!-- Transport & Assistance -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="160">
+        <img src="trasp.jpg" alt="Transport et Assistance">
+        <div class="body">
+          <h3><span class="icon">🚍</span>Transport & Assistance</h3>
+          <p class="muted">Navettes scolaires, accompagnement et services de transport sécurisés pour assurer la mobilité et le confort de nos élèves.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SECTION PRÉVENTION -->
+<section id="prevention" style="background:#ffffff;">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <h2>Prévention & Sécurité</h2>
+      <p>Nos actions pour garantir la santé, la sécurité et le bien-être de nos élèves.</p>
+    </div>
+
+    <div class="grid" data-aos="fade-up" data-aos-delay="80">
+      <!-- Santé & Bien-être -->
+      <div class="card hover-card" data-aos="fade-up">
+        <img src="sat.jpg" alt="Santé & Bien-être">
+        <div class="body">
+          <h3><span class="icon">💊</span>Santé & Bien-être</h3>
+          <p class="muted">Suivi médical régulier, conseils nutritionnels et programmes de bien-être pour nos élèves.</p>
+        </div>
+      </div>
+
+      <!-- Sécurité sur le campus -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="80">
+        <img src="securité.jpg" alt="Sécurité sur le campus">
+        <div class="body">
+          <h3><span class="icon">🛡️</span>Sécurité sur le campus</h3>
+          <p class="muted">Surveillance, protocoles d’urgence et accès sécurisé pour assurer un environnement sûr.</p>
+        </div>
+      </div>
+
+      <!-- Prévention des risques -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="160">
+        <img src="preve.jpg" alt="Prévention des risques">
+        <div class="body">
+          <h3><span class="icon">⚠️</span>Prévention des risques</h3>
+          <p class="muted">Ateliers, formations et sensibilisations sur les risques liés à la sécurité, la santé et le numérique.</p>
+        </div>
+      </div>
+
+      <!-- Éducation à la citoyenneté -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="200">
+        <img src="citoyen.jpg" alt="Éducation à la citoyenneté">
+        <div class="body">
+          <h3><span class="icon">🤝</span>Éducation à la citoyenneté</h3>
+          <p class="muted">Programmes et ateliers pour sensibiliser les élèves au respect, à l’éthique et à la vie en communauté.</p>
+        </div>
+      </div>
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="200">
+        <img src="reo.jpg" alt="Éducation à la citoyenneté">
+        <div class="body">
+          <h3><span class="icon">🌳</span> Répos </h3>
+          <p class="muted">nos éléves ont  un moment pour ressourcer et détendre. Le repos est essentiel pour une vie équilibrée et productive.</p>
+        </div>
+      </div>
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="200">
+        <img src="repas.jpg" alt="Éducation à la citoyenneté">
+        <div class="body">
+        <h3><span class="icon">🍴</span> Repas</h3>
+          <p class="muted">Programmes et ateliers pour sensibiliser les élèves au respect, à l’éthique et à la vie en communauté.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SECTION NOS INSTALLATIONS -->
+<section id="installations" style="background:#f7fbff;">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <h2>Nos Installations</h2>
+      <p>Des infrastructures modernes pour un apprentissage et un épanouissement optimal.</p>
+    </div>
+
+    <div class="grid" data-aos="fade-up" data-aos-delay="80">
+      <!-- Laboratoires -->
+      <div class="card hover-card" data-aos="fade-up">
+        <img src="atélier.jpg" alt="Laboratoires">
+        <div class="body">
+          <h3><span class="icon">🔬</span>Laboratoires</h3>
+          <p class="muted">Des laboratoires de sciences équipés pour des expériences pratiques et un apprentissage interactif.</p>
+        </div>
+      </div>
+
+      <!-- Bibliothèque -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="80">
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80" alt="Bibliothèque">
+        <div class="body">
+          <h3><span class="icon">📚</span>Bibliothèque</h3>
+          <p class="muted">Un espace calme et inspirant, riche en ressources physiques et numériques pour tous les niveaux.</p>
+        </div>
+      </div>
+
+      <!-- Salles de sport -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="160">
+        <img src="sport.jpg" alt="Salles de sport">
+        <div class="body">
+          <h3><span class="icon">🏀</span>Salles de sport</h3>
+          <p class="muted">Gymnases et terrains sportifs modernes pour encourager la pratique physique et le sport collectif.</p>
+        </div>
+      </div>
+
+      <!-- Espaces artistiques -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="200">
+        <img src="arti.jpg" alt="Espaces artistiques">
+        <div class="body">
+          <h3><span class="icon">🎨</span>Espaces artistiques</h3>
+          <p class="muted">Ateliers de musique, arts plastiques et théâtre pour favoriser la créativité et l’expression artistique.</p>
+        </div>
+      </div>
+
+      <!-- Salles informatiques -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="240">
+        <img src="https://sciences.edu.umontpellier.fr/files/2023/10/salles-informatiques.jpg" alt="Salles informatiques">
+        <div class="body">
+          <h3><span class="icon">💻</span>Salles informatiques</h3>
+          <p class="muted">Équipées de matériel moderne et d’outils numériques pour le développement des compétences technologiques.</p>
+        </div>
+      </div>
+       <div class="card hover-card" data-aos="fade-up" data-aos-delay="240">
+        <img src="https://www.team-business-centers.com/wp-content/uploads/2021/07/Location-salle-de-r%C3%A9union-design-Paris-8-570x500.jpg" alt="Salles informatiques">
+        <div class="body">
+        <h3><span class="icon">👥</span> Salles de Réunion</h3>
+          <p class="muted">Nos salles de réunion sont entièrement équipées pour accueillir vos séances de travail, formations, conférences ou ateliers professionnels..</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- PROGRAMMES -->
+  <section id="programmes" style="background:linear-gradient(180deg,#fff,#f6fbff)">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <h2>Nos Programmes</h2>
+        <p>Choisissez la voie adaptée à votre projet.</p>
+      </div>
+
+      <div class="grid">
+        <!-- Cards déjà présentés plus haut - garder pour exhaustivité -->
+        <div class="card" data-aos="fade-up"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80"><div class="body"><h3>Sciences</h3><p class="muted">Parcours scientifique, laboratoires et projets.</p></div></div>
+        <div class="card" data-aos="fade-up" data-aos-delay="80"><img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1200&q=80"><div class="body"><h3>Lettres & Humanités</h3><p class="muted">Ateliers culturels, langues et arts.</p></div></div>
+        <div class="card" data-aos="fade-up" data-aos-delay="160"><img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1200&q=80"><div class="body"><h3>Technologique</h3><p class="muted">Ateliers pratiques, informatique et tech.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIE SCOLAIRE -->
+  <section id="vie">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <h2>Vie scolaire</h2>
+        <p>Services, clubs et encadrement.</p>
+      </div>
+      <div class="grid">
+        <div class="card" data-aos="fade-up"><img src="https://images.unsplash.com/photo-1596495577886-d920f1fb7238?auto=format&fit=crop&w=1200&q=80"><div class="body"><h3>Sport</h3><p class="muted">Compétitions et entrainement.</p></div></div>
+        <div class="card" data-aos="fade-up" data-aos-delay="80"><img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80"><div class="body"><h3>Clubs</h3><p class="muted">Théâtre, débat, robotics.</p></div></div>
+        <div class="card" data-aos="fade-up" data-aos-delay="160"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80"><div class="body"><h3>Internat & Cantine</h3><p class="muted">Hébergement et restauration équilibrée.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTUALITÉS (données JSON locales) -->
+<!-- SECTION ACTUALITÉS & ÉVÉNEMENTS -->
+<section id="actualites" style="background:#f7fbff;">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <h2>Actualités & Événements</h2>
+      <p>Restez informé des dernières nouvelles, activités et événements de notre établissement.</p>
+    </div>
+
+    <div class="grid" data-aos="fade-up" data-aos-delay="80">
+      <!-- Carte 1 -->
+      <div class="card hover-card" data-aos="fade-up">
+        <img src="https://images.pexels.com/photos/8613146/pexels-photo-8613146.jpeg" alt="Événement Sportif">
+        <div class="body">
+          <h3>Événement Sportif</h3>
+          <p class="muted">Nos élèves ont participé au tournoi inter-lycées, remportant plusieurs médailles et trophées.</p>
+          <button class="btn btn-primary">En savoir plus</button>
+        </div>
+      </div>
+
+      <!-- Carte 2 -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="80">
+        <img src="https://images.pexels.com/photos/4587830/pexels-photo-4587830.jpeg" alt="Atelier Artistique">
+        <div class="body">
+          <h3>Atelier Artistique</h3>
+          <p class="muted">Un atelier créatif pour développer l’expression artistique et la collaboration entre élèves.</p>
+          <button class="btn btn-primary">En savoir plus</button>
+        </div>
+      </div>
+
+      <!-- Carte 3 -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="160">
+        <img src="https://images.pexels.com/photos/8617731/pexels-photo-8617731.jpeg" alt="Conférence Scientifique">
+        <div class="body">
+          <h3>Conférence Scientifique</h3>
+          <p class="muted">Des experts invités ont présenté les innovations technologiques et les perspectives scientifiques.</p>
+          <button class="btn btn-primary">En savoir plus</button>
+        </div>
+      </div>
+
+      <!-- Carte 4 -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="200">
+        <img src="https://images.pexels.com/photos/27772451/pexels-photo-27772451.jpeg" alt="Journée Culturelle">
+        <div class="body">
+          <h3>Journée Culturelle</h3>
+          <p class="muted">Une journée dédiée à la découverte des cultures, avec spectacles, danses et ateliers interactifs.</p>
+          <button class="btn btn-primary">En savoir plus</button>
+        </div>
+      </div>
+
+      <!-- Carte 5 -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="240">
+        <img src="https://images.pexels.com/photos/256381/pexels-photo-256381.jpeg" alt="Salon de l’Innovation">
+        <div class="body">
+          <h3>Salon de l’Innovation</h3>
+          <p class="muted">Nos élèves présentent leurs projets innovants et leurs prototypes lors du salon annuel.</p>
+          <button class="btn btn-primary">En savoir plus</button>
+        </div>
+      </div>
+
+      <!-- Carte 6 -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="280">
+        <img src="https://forumdesas.cd/sites/default/files/styles/la_une_gauche/public/2025-07/Butembo_0.JPG?itok=bt8AbGQH" alt="Forum Carrière">
+        <div class="body">
+          <h3>Forum Carrière</h3>
+          <p class="muted">Rencontres avec des professionnels et ateliers pour guider les choix d’orientation des élèves.</p>
+          <button class="btn btn-primary">En savoir plus</button>
+        </div>
+      </div>
+
+      <!-- Carte 7 -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="320">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZY3oPMKtZKwp2bkfdFVq8wWcA0kTF07Qnzw&s" alt="Concours Littéraire">
+        <div class="body">
+          <h3>Concours Littéraire</h3>
+          <p class="muted">Un concours pour stimuler la créativité, l’écriture et la lecture parmi nos élèves.</p>
+          <button class="btn btn-primary">En savoir plus</button>
+        </div>
+      </div>
+
+      <!-- Carte 8 -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="360">
+        <img src="https://nicematin-focus.sirius.press/2025/06/04/0/0/0/0/1200/900/75/0/8ae2df0_sirius-upload-from-url-1-fw1nsq9e4fdm-1749069116248-data-art-15642584-ec46n9bf.jpg" alt="Exposition Technologique">
+        <div class="body">
+          <h3>Exposition Technologique</h3>
+          <p class="muted">Exposition des projets technologiques réalisés par nos élèves et présentation des innovations locales.</p>
+          <button class="btn btn-primary">En savoir plus</button>
+        </div>
+      </div>
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="360">
+        <img src="https://png.pngtree.com/png-vector/20240602/ourmid/pngtree-school-children-on-excursion-in-history-museum-png-image_12601013.png" alt="Exposition Culturelle">
+        <div class="body">
+          <h3>Exposition culturelle</h3>
+          <p class="muted">Plongez au cœur de la diversité et de la richesse de notre culture à travers cette exposition.
+          </p>
+          <button class="btn btn-primary">En savoir plus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- GALERIE FILTRABLE + CARROUSEL -->
+  <section id="galerie">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up"><h2>Galerie</h2><p>Filtrez par catégorie et parcourez en carrousel.</p></div>
+
+      <div class="gallery-tools">
+        <button class="filter-btn active" data-filter="all">Tous</button>
+        <button class="filter-btn" data-filter="sport">Sport</button>
+        <button class="filter-btn" data-filter="arts">Arts</button>
+        <button class="filter-btn" data-filter="labo">Laboratoire</button>
+      </div>
+
+      <div class="carousel" data-aos="zoom-in">
+        <div class="slides" id="slides"></div>
+        <div class="arrow prev" id="prev">◀</div>
+        <div class="arrow next" id="next">▶</div>
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- SECTION NOTRE CONSEIL -->
+<section id="conseil" style="background:#f1f7fb;">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <h2>Notre Conseil</h2>
+      <p>Découvrez les membres clés qui pilotent la vision et la stratégie de notre lycée.</p>
+    </div>
+
+    <div class="grid" data-aos="fade-up" data-aos-delay="80">
+      <!-- Direction -->
+      <div class="card hover-card" data-aos="fade-up">
+        <div class="body" style="text-align:center;">
+          <h3><span class="icon">👩‍💼</span>Direction</h3>
+          <p class="muted">Le directeur et son équipe garantissent le bon fonctionnement quotidien et la vision éducative.</p>
+        </div>
+      </div>
+
+      <!-- Conseil pédagogique -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="body" style="text-align:center;">
+          <h3><span class="icon">📘</span>Conseil pédagogique</h3>
+          <p class="muted">Les enseignants et responsables pédagogiques supervisent les programmes et veillent à la qualité de l’enseignement.</p>
+        </div>
+      </div>
+
+      <!-- Conseil des élèves -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="body" style="text-align:center;">
+          <h3><span class="icon">🎓</span>Conseil des élèves</h3>
+          <p class="muted">Les représentants étudiants participent à la vie du lycée et proposent des initiatives pour améliorer l’expérience scolaire.</p>
+        </div>
+      </div>
+
+      <!-- Partenariats -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="body" style="text-align:center;">
+          <h3><span class="icon">🤝</span>Partenariats</h3>
+          <p class="muted">Nos partenaires académiques et professionnels contribuent aux projets pédagogiques et stages des élèves.</p>
+        </div>
+      </div>
+
+      <!-- Valeurs & engagement -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="body" style="text-align:center;">
+          <h3><span class="icon">🌟</span>Valeurs & Engagement</h3>
+          <p class="muted">Le conseil veille au respect de nos valeurs : excellence, inclusion, innovation et engagement citoyen.</p>
+        </div>
+      </div>
+      <!-- Valeurs & engagement -->
+      <div class="card hover-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="body" style="text-align:center;">
+          <h3><span class="icon">🤝</span> Collaboration avec les parents</h3>
+          <p class="muted"> Dans notre démarche éducative, la collaboration avec les parents occupe une place centrale..</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SECTION NOS SERVICES D'ENSEIGNEMENT -->
+<section id="services" style="background:#f1f7fb;">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <h2>Nos Services d'Enseignement</h2>
+      <p>Découvrez les services et accompagnements pédagogiques que nous proposons à nos élèves.</p>
+    </div>
+
+    <div class="grid" data-aos="fade-up" data-aos-delay="80">
+      <!-- Service 1 -->
+      <div class="card" data-aos="fade-up">
+        <img src="accpt.jpg" alt="Accompagnement personnalisé">
+        <div class="body">
+          <h3>Accompagnement personnalisé</h3>
+          <p class="muted">Suivi individuel, tutorat et conseils adaptés pour chaque élève afin de maximiser sa réussite.</p>
+          <a href="#inscription" class="btn-primary" style="margin-top:8px;display:inline-block">En savoir plus</a>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="card" data-aos="fade-up" data-aos-delay="80">
+        <img src="cmt.jpg" alt="Cours numériques et laboratoires">
+        <div class="body">
+          <h3>Cours numériques & laboratoires</h3>
+          <p class="muted">Équipements modernes, ENT, laboratoires scientifiques et ressources numériques pour un apprentissage interactif.</p>
+          <a href="#galerie" class="btn-primary" style="margin-top:8px;display:inline-block">En savoir plus</a>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="card" data-aos="fade-up" data-aos-delay="160">
+        <img src="prta.webp" alt="Projets & ateliers">
+        <div class="body">
+          <h3>Projets & ateliers</h3>
+          <p class="muted">Participation à des projets scientifiques, culturels et artistiques pour développer créativité et esprit critique.</p>
+          <a href="#programmes" class="btn-primary" style="margin-top:8px;display:inline-block">En savoir plus</a>
+        </div>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="card" data-aos="fade-up" data-aos-delay="200">
+        <img src="arta.jpg" alt="Orientation & carrières">
+        <div class="body">
+          <h3>Orientation & carrières</h3>
+          <p class="muted">Conseils et ateliers pour guider les élèves vers des choix d’études et de carrières adaptés à leurs compétences.</p>
+          <a href="#candidats" class="btn-primary" style="margin-top:8px;display:inline-block">En savoir plus</a>
+        </div>
+      </div>
+
+      <!-- Service 5 -->
+      <div class="card" data-aos="fade-up" data-aos-delay="240">
+        <img src="stag.webp" alt="Stages & échanges">
+        <div class="body">
+          <h3>Stages & échanges internationaux</h3>
+          <p class="muted">Programmes de stages et échanges pour enrichir l’expérience académique et personnelle de nos élèves.</p>
+          <a href="#candidats" class="btn-primary" style="margin-top:8px;display:inline-block">En savoir plus</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION TEMOIGNAGES -->
+<section id="temoignages" style="background:#fff;">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <h2>Témoignages</h2>
+      <p>Ils partagent leur expérience au lycée et leur parcours.</p>
+    </div>
+
+    <div class="grid" data-aos="fade-up" data-aos-delay="80">
+      <!-- Témoignage 1 -->
+      <div class="card" data-aos="fade-up">
+        <img src="me1.jpg" alt="Élève 1">
+        <div class="body">
+          <h3>Mr Meya Osee OS</h3>
+          <p class="muted">"Grâce aux enseignants et aux clubs, j'ai développé mes compétences en sciences et en leadership."</p>
+        </div>
+      </div>
+
+      <!-- Témoignage 2 -->
+      <div class="card" data-aos="fade-up" data-aos-delay="80">
+        <img src="oll.jpg" alt="Élève 2">
+        <div class="body">
+          <h3>Mm MABOKO Olida</h3>
+          <p class="muted">"Le lycée m'a offert de nombreuses opportunités d'échanges internationaux et de projets créatifs."</p>
+        </div>
+      </div>
+
+      <!-- Témoignage 3 -->
+      <div class="card" data-aos="fade-up" data-aos-delay="160">
+        <img src="reg.jpg" alt="Élève 3">
+        <div class="body">
+          <h3>Mm Régine Mukunzi</h3>
+          <p class="muted">"L'accompagnement personnalisé m'a permis d'atteindre mes objectifs et d'intégrer une grande école."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SECTION PARTENAIRES -->
+<section id="partenaires" style="background:#f7fbff;">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <h2>Nos Partenaires</h2>
+      <p>Ils nous accompagnent dans nos projets pédagogiques et stages.</p>
+    </div>
+
+    <div class="grid" data-aos="fade-up" data-aos-delay="80">
+      <div class="card" data-aos="fade-up">
+        <img src="pat4.jpeg" alt="Partenaire 1">
+        <div class="body">
+          <h3>Université ABC</h3>
+          <p class="muted">Collaboration sur les projets scientifiques et programmes d'échanges.</p>
+        </div>
+      </div>
+
+      <div class="card" data-aos="fade-up" data-aos-delay="80">
+        <img src="pat3.png" alt="Partenaire 2">
+        <div class="body">
+          <h3>Entreprise XYZ</h3>
+          <p class="muted">Stages pratiques et accompagnement des élèves dans leurs projets technologiques.</p>
+        </div>
+      </div>
+
+      <div class="card" data-aos="fade-up" data-aos-delay="160">
+        <img src="pat2.png" alt="Partenaire 3">
+        <div class="body">
+          <h3>Association Culturelle</h3>
+          <p class="muted">Soutien aux activités artistiques et aux échanges culturels.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container py-5">
+  <h2 class="text-center mb-4">Nos Services</h2>
+
+  <!-- Boutons principaux -->
+  <div class="btn-container d-flex justify-content-center gap-3 mb-4">
+    <button class="main-btn" onclick="openModal('rendezvousModal')">Prendre un rendez-vous</button>
+    <button class="main-btn" onclick="openModal('urgenceModal')">Contact d'urgence</button>
+  </div>
+</div>
+
+<!-- Modal Rendez-vous -->
+<div id="rendezvousModal" class="form-modal">
+  <div class="form-content">
+    <button type="button" class="close-btn" onclick="closeModal('rendezvousModal')">✖</button>
+    <h4>Prendre un rendez-vous</h4>
+    <form action="rendezvous.php" method="POST">
+      <input type="hidden" name="form_type" value="rendezvous">
+      <div class="mb-3">
+        <label>Nom</label>
+        <input type="text" name="name" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label>Date du rendez-vous</label>
+        <input type="date" name="date" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label>Message</label>
+        <textarea name="message" class="form-control" rows="3"></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Envoyer</button>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Contact d'urgence -->
+<div id="urgenceModal" class="form-modal">
+  <div class="form-content">
+    <button type="button" class="close-btn" onclick="closeModal('urgenceModal')">✖</button>
+    <h4>Contact d'urgence</h4>
+    <form action="contact_urgent.php" method="POST">
+      <input type="hidden" name="form_type" value="urgence">
+      <div class="mb-3">
+        <label>Nom</label>
+        <input type="text" name="name" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label>Numéro de téléphone</label>
+        <input type="text" name="phone" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label>Message urgent</label>
+        <textarea name="message" class="form-control" rows="3" required></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Envoyer</button>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+ 
+  <!--footer -->
+<footer class="footer bg-light text-dark pt-5 pb-4 mt-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 col-md-6 mb-4">
+        <h3 class="mb-3">À PROPOS</h3>
+        <p>Nous sommes une entreprise spécialisée en digitalisation et numérisation basée sur le développement web. Nous portons des innovations sur vos idées et vous offrons des services de qualité pour les innovations numériques.</p>
+        <div>
+          <h4 class="mb-3">Newsletter</h4>
+          <input type="email" class="form-control mb-2" id="newsletter" placeholder="omedevservices@gmail.com">
+          <button class="btn btn-warning text-white" onclick="alert('Abonné (simulation)')">S'abonner</button>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4">
+        <h3 class="mb-3">NAVIGATION</h3>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-dark text-decoration-none">Accueil</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">Explorez Nous</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">Galerie média</a></li>
+          <li><a href="blog.html" class="text-dark text-decoration-none">Blog</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">FAQ</a></li>
+          <li><a href="contact.html" class="text-dark text-decoration-none">Contacts</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4">
+        <h3 class="mb-3">Développeur MEYA Doro Omedev Services</h3>
+        <img src="om.jpg" alt="Photo du développeur" class="dev-photo rounded-circle mb-3" style="width: 100px; height: 100px;">
+        <p>Développeur Web & Mobile basé en Tunisie. Passionné par les solutions numériques pour l'Afrique.</p>
+        <div class="social-icons">
+          <a href="#" target="_blank" rel="noopener" aria-label="Facebook" class="me-3"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" target="_blank" rel="noopener" aria-label="YouTube" class="me-3"><i class="fab fa-youtube"></i></a>
+          <a href="#" target="_blank" rel="noopener" aria-label="X" class="me-3"><i class="fab fa-twitter"></i></a>
+          <a href="#" target="_blank" rel="noopener" aria-label="WhatsApp" class="me-3"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" target="_blank" rel="noopener" aria-label="Discord" class="me-3"><i class="fab fa-discord"></i></a>
+          <a href="#" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
